@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="واجهة تجريبية لإدارة إشارات OTC والتنبيهات.">
+  <title>OTC Signals</title>
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>OTC SIGNALS</h1>
+    <span class="status"><span class="status-dot" aria-hidden="true"></span> النظام التجريبي</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>منصة تنبيهات OTC</h2>
+      <p>واجهة تجريبية لإدارة الإشارات اليدوية والتنبيهات.</p>
+      <div class="settings">
+        <span>السوق: OTC</span>
+        <span>مدة الصفقة: 5 دقائق</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="notificationsHeading">
+      <h3 id="notificationsHeading">الإشعارات</h3>
+      <p id="notificationStatus" role="status" aria-live="polite">جارٍ التحقق من حالة الإشعارات...</p>
+      <div class="button-row">
+        <button id="enableNotifications" type="button">تفعيل إشعارات الهاتف</button>
+        <button id="testNotification" class="secondary" type="button">اختبار الإشعار والصوت</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="marketHeading">
+      <h3 id="marketHeading">حالة السوق</h3>
+      <div class="market-status"><span>مصدر أسعار OTC</span><strong class="waiting">غير متصل</strong></div>
+      <div class="market-status"><span>محرك التحليل</span><strong class="waiting">بانتظار الربط</strong></div>
+    </section>
+
+    <section class="panel" aria-labelledby="signalsHeading">
+      <h3 id="signalsHeading">آخر الإشارات</h3>
+      <div id="signals" aria-live="polite"><p class="empty">لا توجد إشارات حتى الآن</p></div>
+    </section>
+
+    <section class="panel">
+      <h3>إعدادات الصوت</h3>
+      <label class="sound-setting" for="soundEnabled">
+        <span>تشغيل صوت التنبيه</span>
+        <input type="checkbox" id="soundEnabled" checked>
+      </label>
+    </section>
+
+    <section class="notice" aria-label="تنبيه مهم">
+      هذه نسخة أولية. لا تصدر المنصة إشارات تداول حقيقية؛ يلزم ربط مصدر بيانات OTC موثوق وبناء واختبار استراتيجية تحليل مستقلة.
+    </section>
+  </main>
+
+  <footer>OTC SIGNALS © 2026</footer>
+  <script src="./app.js" defer></script>
+</body>
+</html>

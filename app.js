@@ -172,3 +172,69 @@ if (testButton) testButton.addEventListener("click", sendTestNotification);
     await registerServiceWorker();
   }
 })();
+
+// OTC market connection test
+(async function setupOTCConnection() {
+  const marketPanel = document.querySelector(
+    '[aria-labelledby="marketHeading"]'
+  );
+
+  if (!marketPanel) return;
+
+  const heading = document.createElement("h3");
+  heading.textContent = "اختبار اتصال بيانات OTC";
+
+  const select = document.createElement("select");
+  select.id = "otcSymbol";
+
+  const symbols = [
+    ["EURUSD_otc", "EUR/USD OTC"],
+    ["GBPUSD_otc", "GBP/USD OTC"],
+    ["USDJPY_otc", "USD/JPY OTC"],
+    ["AUDUSD_otc", "AUD/USD OTC"],
+    ["BTCUSD_otc", "BTC/USD OTC"]
+  ];
+
+  symbols.forEach(([value, label]) => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    select.appendChild(option);
+  });
+
+  const button = document.createElement("button");
+  button.textContent = "اختبار جلب البيانات";
+
+  const result = document.createElement("p");
+  result.id = "otcResult";
+  result.textContent = "بانتظار الاختبار...";
+
+  marketPanel.append(heading, select, button, result);
+
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    result.textContent = "جارٍ الاتصال بمصدر البيانات...";
+
+    try {
+      const response = await fetch(
+        `/.netlify/functions/otc?symbol=${encodeURIComponent(select.value)}&tf=60`
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || `HTTP ${response.status}`);
+      }
+
+      result.textContent =
+        "تم الاتصال بنجاح واستلام بيانات من OTCharts. افحص البيانات قبل اعتماد أي إشارة.";
+
+      console.log("OTCharts response:", data);
+    } catch (error) {
+      result.textContent = "فشل الاتصال: " + error.message;
+      console.error(error);
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
